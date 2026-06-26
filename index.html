@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Didático — Acesso a um Site e Modelo OSI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Simulador didático</p>
+        <h1>O que acontece quando você acessa um site?</h1>
+        <p class="subtitle">
+          Digite uma URL e pressione Enter. Depois, use Enter para avançar etapa por etapa.
+        </p>
+      </div>
+      <button id="restartButton" class="restart-button" type="button" aria-label="Reiniciar simulação">
+        Reiniciar
+      </button>
+    </header>
+
+    <section class="browser-window" aria-label="Navegador simulado">
+      <div class="browser-header">
+        <div class="window-controls" aria-hidden="true">
+          <span class="control red"></span>
+          <span class="control yellow"></span>
+          <span class="control green"></span>
+        </div>
+
+        <form id="urlForm" class="address-bar" autocomplete="off">
+          <span class="security-icon" aria-hidden="true">🔒</span>
+          <input
+            id="urlInput"
+            type="text"
+            inputmode="url"
+            placeholder="Digite uma URL, por exemplo: exemplo.com"
+            aria-label="Digite a URL do site"
+          >
+          <span class="enter-hint">ENTER</span>
+        </form>
+      </div>
+
+      <div class="browser-body">
+        <section class="left-panel">
+          <div class="screen-stage">
+            <div id="browserScreen" class="browser-screen idle">
+              <div class="welcome-state">
+                <div class="browser-icon">🌐</div>
+                <h2>Digite um endereço para começar</h2>
+                <p>Exemplo: <strong>www.exemplo.com</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="keyboard-tip">
+            <span class="keycap">ENTER</span>
+            <span id="keyboardInstruction">Digite uma URL e pressione Enter.</span>
+          </div>
+        </section>
+
+        <aside class="right-panel">
+          <div class="step-counter">
+            <span>Etapa</span>
+            <strong id="stepCounter">0 / 12</strong>
+          </div>
+
+          <div class="explanation-card">
+            <p class="step-label" id="stepLabel">Início</p>
+            <h2 id="stepTitle">Navegador pronto</h2>
+            <p id="stepDescription">
+              O navegador ainda não recebeu nenhum endereço.
+            </p>
+          </div>
+
+          <div class="protocol-card">
+            <div class="protocol-card-header">
+              <span>Montagem simplificada dos dados</span>
+              <small id="directionLabel">Cliente</small>
+            </div>
+            <div id="protocolStack" class="protocol-stack">
+              <div class="empty-stack">Os protocolos aparecerão aqui.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="progress-section">
+      <div id="progressBar" class="progress-bar"></div>
+      <div class="progress-labels">
+        <span>Navegador</span>
+        <span>Rede</span>
+        <span>Servidor</span>
+        <span>Retorno</span>
+        <span>Tela</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
